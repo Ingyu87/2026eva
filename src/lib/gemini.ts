@@ -1,14 +1,15 @@
+import { portalFetch } from './portal';
 /**
  * Gemini API 얇은 래퍼. spec.md 1.1: Gemini는 계산된 숫자와 글을 **해석**하는 데만 씁니다.
  * 계산은 절대 여기서 하지 않습니다 (`src/lib/scoring.ts` 참고).
  */
 
-const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+const GEMINI_API_BASE = "portal";
 type GeminiTask = "classification" | "extraction" | "analysis";
 const TASK_MODELS: Record<GeminiTask, { env: string; model: string }> = {
-  classification: { env: "GEMINI_CLASSIFICATION_MODEL", model: "gemini-3.5-flash-lite" },
-  extraction: { env: "GEMINI_EXTRACTION_MODEL", model: "gemini-3.8-flash" },
-  analysis: { env: "GEMINI_ANALYSIS_MODEL", model: "gemini-3.8-flash" }
+  classification: { env: "GEMINI_CLASSIFICATION_MODEL", model: "gpt-4.1-mini" },
+  extraction: { env: "GEMINI_EXTRACTION_MODEL", model: "gpt-4.1-mini" },
+  analysis: { env: "GEMINI_ANALYSIS_MODEL", model: "gpt-4.1-mini" }
 };
 
 export function resolveGeminiModel(task: GeminiTask = "analysis"): string {
@@ -45,10 +46,10 @@ async function generateContent(
   parts: Array<Record<string, unknown>>,
   options: GeminiCallOptions
 ): Promise<string> {
-  const apiKey = requiredEnv("GEMINI_API_KEY");
+  const apiKey = requiredEnv("PORTAL_USAGE_TOKEN");
   const model = options.model ?? resolveGeminiModel(options.task);
 
-  const response = await fetch(`${GEMINI_API_BASE}/${model}:generateContent`, {
+  const response = await portalFetch(`${GEMINI_API_BASE}/${model}:generateContent`, {
     method: "POST",
     signal: AbortSignal.timeout(120_000),
     headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
@@ -56,7 +57,7 @@ async function generateContent(
       contents: [{ role: "user", parts }],
       generationConfig: {
         temperature: options.temperature ?? 0.2,
-        ...(model === "gemini-3.8-flash" && (!options.task || options.task === "analysis") ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
+        ...(model === "gpt-4.1-mini" && (!options.task || options.task === "analysis") ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
         responseMimeType: "application/json",
         ...(options.responseSchema ? { responseSchema: options.responseSchema } : {})
       }
