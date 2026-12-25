@@ -496,9 +496,9 @@ export function SchoolEvaluationApp({ temporaryStorage = false }: { temporarySto
         )}
       </main>
 
-      <footer className="gate-footer"><span>© 2026 Ingyu&apos;s AI World. All rights reserved.</span>
+      <footer className="gate-footer" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",gap:"5px 14px",padding:"14px 12px",textAlign:"center",lineHeight:1.6,wordBreak:"keep-all"}}><span>© 2026 Ingyu&apos;s AI World. All rights reserved.</span>
         <span>2026 서울가동초 백인규</span>
-        <a className="school-document-link" href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a> · <a className="school-document-link" href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a> · <a className="school-document-link" href="/terms.html#school" target="_blank" rel="noopener noreferrer">학운위 서류</a>
+        <nav aria-label="학교 서류와 이용 안내" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"4px 16px",flexBasis:"100%"}}><a style={{whiteSpace:"nowrap",padding:"4px 0"}} className="school-document-link" href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a><a style={{whiteSpace:"nowrap",padding:"4px 0"}} className="school-document-link" href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a><a style={{whiteSpace:"nowrap",padding:"4px 0"}} className="school-document-link" href="/terms.html#school" target="_blank" rel="noopener noreferrer">학운위 서류</a></nav>
       </footer>
     </div>
   );
