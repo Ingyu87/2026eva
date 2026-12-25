@@ -496,14 +496,9 @@ export function SchoolEvaluationApp({ temporaryStorage = false }: { temporarySto
         )}
       </main>
 
-      <footer className="gate-footer">
+      <footer className="gate-footer"><span>© 2026 Ingyu&apos;s AI World. All rights reserved.</span>
         <span>2026 서울가동초 백인규</span>
-        <a href="/terms" target="_blank" rel="noreferrer">
-          이용약관
-        </a>
-        <a href="/privacy" target="_blank" rel="noreferrer">
-          개인정보처리방침
-        </a>
+        <a className="school-document-link" href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a> · <a className="school-document-link" href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a> · <a className="school-document-link" href="/terms.html#school" target="_blank" rel="noopener noreferrer">학운위 서류</a>
       </footer>
     </div>
   );
